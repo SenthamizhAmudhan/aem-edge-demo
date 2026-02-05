@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AEM Edge Demo - Local Preview</title>
+  <link rel="stylesheet" href="styles/styles.css">
+</head>
+<body>
+  <h1 style="text-align:center; margin-top:20px;">AEM Edge Demo - Local Preview</h1>
+
+  <!-- Container for all blocks -->
+  <div id="blocks-container"></div>
+
+  <script type="module">
+  document.addEventListener('DOMContentLoaded', async () => {
+    const container = document.querySelector('#blocks-container');
+    if (!container) {
+      console.error('Container not found');
+      return;
+    }
+
+    // Load hello block
+    import('./blocks/hello/hello.js')
+      .then(module => {
+        module.default(container);
+      })
+      .catch(err => {
+        console.error('Failed to load hello.js', err);
+      });
+
+    // Load hero block
+    import('./blocks/hero/hero.js')
+      .then(module => {
+        module.default(container);
+      })
+      .catch(err => {
+        console.error('Failed to load hero.js', err);
+      });
+
+    // Show the body for local preview
+    document.body.classList.add('appear');
+  });
+</script>
+
+</body>
+</html>
